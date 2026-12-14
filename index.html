@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>En memoria de mi abuelito</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+  body { font-family: Georgia, serif; background: linear-gradient(#f7f3ec, #eadfcb); color: #3d342b; text-align: center; padding: 16px; margin: 0; min-height: 100vh; }
+  h1 { font-size: 30px; color: #6b4f2a; }
+  h2 { color: #6b4f2a; margin-top: 40px; }
+  h2::after { content: ""; display: block; width: 70px; height: 2px; background: #b8964f; margin: 10px auto; }
+  p { max-width: 650px; margin: 16px auto; font-size: 18px; line-height: 1.6; }
+
+  /* Marcos de las fotos */
+  img { width: 100%; max-width: 300px; height: auto; box-sizing: border-box; margin: 10px; vertical-align: middle;
+        background: white; padding: 10px 10px 30px; border: 1px solid #b8964f;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2); transition: transform 0.4s; }
+
+  /* Se agrandan un poco al pasar el mouse o tocarlas */
+  img:hover, img:active { transform: scale(1.04); }
+
+  /* Aparición suave */
+  body > * { animation: aparecer 1.5s ease both; }
+  img { animation-delay: 0.4s; }
+  @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+  .portada { margin: -16px -16px 0; padding: 30px 16px;
+  background:
+    radial-gradient(ellipse at 10% 8%, white 0 10%, transparent 25%),
+    radial-gradient(ellipse at 90% 12%, white 0 12%, transparent 28%),
+    linear-gradient(#35679a 0%, #b9d0e6 35%, #f7f3ec 65%); }
+.portada img { border: 8px solid #222; border-radius: 16px; padding: 0; filter: grayscale(100%); }
+.flores { position: relative; margin-top: -45px; font-size: 48px; color: white; text-shadow: 0 2px 6px #555; }
+.portada h1 { font-family: 'Great Vibes', cursive; font-size: 52px; color: #222; margin: 10px 0; }
+.datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; line-height: 1.8; }
+.galeria { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1000px; margin: 0 auto; }
+.galeria img { width: 280px; max-width: 90%; height: 360px; object-fit: contain; cursor: pointer; }
+#visor { border: none; background: transparent; padding: 0; }
+#visor::backdrop { background: rgba(0,0,0,0.85); }
+#visor img { width: auto; max-width: 85vw; max-height: 80vh; }
+</style>
+</head>
+<body>
+  <div class="portada">
+  <img src="foto.jpg" alt="Foto de Hipólito Brañez">
+  <div class="flores">✿ ❀ ✿ ❀ ✿</div>
+  <h1>Hipólito Brañez</h1>
+  <p>A un año de tu partida, te recordamos con amor y gratitud.</p>
+  <div class="datos">
+    <div><strong>Partida</strong><br>24/12/2025</div>
+    <div><strong>fecha de nacimiento</strong><br>03/02/1948</div>
+  </div>
+</div>
+  <h2>Sus anecdotas</h2>
+  <p>Sus historias al volante
+
+Algo que jamás olvidaremos eran los momentos en que mi abuelito 
+se ponía a contar sus aventuras manejando su carro. Le brillaban
+ los ojos cada vez que recordaba sus viajes, las carreteras 
+ que recorrió y cómo conocía cada rincón y cada ruta sin 
+ necesidad de mapas. Para él, ese auto no era solo un 
+ medio de transporte; era su compañero
+ de batallas y el escenario 
+ donde nos enseñó el valor de la paciencia
+  , el trabajo duro y el disfrutar 
+  el camino.</p>
+<h2>Momentos juntos</h2>
+<div class="galeria">
+  <img src="foto1.jpg" alt="Recuerdo 1">
+  <img src="foto2.jpg" alt="Recuerdo 2">
+  <img src="foto3.jpg" alt="Recuerdo 3">
+  <img src="foto4.jpg" alt="Recuerdo 4">
+  <img src="foto5.jpg" alt="Recuerdo 5">
+  <img src="foto6.jpg" alt="Recuerdo 6">
+  <img src="foto7.jpg" alt="Recuerdo 7">
+  <img src="foto8.jpg" alt="Recuerdo 8">
+  <img src="foto9.jpg" alt="Recuerdo 9">
+  <img src="foto10.jpg" alt="Recuerdo 10">
+  <img src="foto11.jpg" alt="Recuerdo 11">
+  <img src="foto12.jpg" alt="Recuerdo 12">
+  <img src="foto13.jpg" alt="Recuerdo 13">
+  <img src="foto14.jpg" alt="Recuerdo 14">
+  <img src="foto15.jpg" alt="Recuerdo 15">
+</div>
+
+<h2>Mensaje de la familia</h2>
+<p>Abuelito, te recordamos siempre con mucho cariño.</p>
+
+<dialog id="visor" onclick="this.close()">
+  <img id="grande" alt="Foto ampliada">
+</dialog>
+
+<script>
+  document.querySelectorAll('.galeria img').forEach(foto => {
+    foto.onclick = () => {
+      document.getElementById('grande').src = foto.src;
+      document.getElementById('visor').showModal();
+    };
+  });
+</script>
+</body>
+</html>
