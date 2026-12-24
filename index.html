@@ -51,6 +51,32 @@
 .galeria img.visible { opacity: 1; transform: none; }
 .vela { font-size: 40px; animation: parpadeo 2.5s ease-in-out infinite; }
 @keyframes parpadeo { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.08); } }
+.libro { display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 520px; margin: 0 auto; perspective: 1200px; }
+
+.hoja.pasar { animation: voltear 0.6s ease; }
+@keyframes voltear { from { transform: rotateY(-75deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.libro button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid #b8964f;
+  background: #6b4f2a; color: white; font-size: 28px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+#contador { color: #6b4f2a; font-size: 16px; }
+.tapa { padding: 16px 16px 16px 30px; border-radius: 6px 14px 14px 6px;
+  background: linear-gradient(90deg, #3b2412 0 14px, #5a3a1e 14px 18px, #6b4526 18px 100%);
+  border: 2px solid #b8964f;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.4), inset 0 0 18px rgba(0,0,0,0.45); }
+
+.hoja { width: min(58vw, 340px); height: min(56vh, 450px); display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; padding: 18px 16px 18px 26px; transform-origin: left center;
+  background: linear-gradient(90deg, #e7dcc2 0%, #fbf6e9 12%, #fbf6e9 100%);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow:
+    inset 14px 0 14px -10px rgba(0,0,0,0.35),
+    1px 1px 0 #efe6d0, 2px 2px 0 #cfc2a3,
+    3px 3px 0 #efe6d0, 4px 4px 0 #cfc2a3,
+    5px 5px 0 #efe6d0, 6px 6px 0 #cfc2a3; }
+
+#pagina { width: auto; height: auto; max-width: 100%; max-height: 100%; margin: 0; padding: 6px;
+  background: white; border: 1px solid #d9cdb0; box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  cursor: pointer; transform: none; }
 </style>
 </head>
 <body>
@@ -80,37 +106,14 @@ se ponía a contar sus aventuras manejando su carro. Le brillaban
   el camino.</p>
 <h2>Momentos juntos</h2>
 <div class="galeria">
-   <img src="foto1.jpg" alt="Recuerdo 1">
-  <img src="foto2.jpg" alt="Recuerdo 2">
-  <img src="foto3.jpg" alt="Recuerdo 3">
-  <img src="foto4.jpg" alt="Recuerdo 4">
-  <img src="foto5.jpg" alt="Recuerdo 5">
-  <img src="foto6.jpg" alt="Recuerdo 6">
-  <img src="foto7.jpg" alt="Recuerdo 7">
-  <img src="foto8.jpg" alt="Recuerdo 8">
-  <img src="foto9.jpg" alt="Recuerdo 9">
-  <img src="foto10.jpg" alt="Recuerdo 10">
-  <img src="foto11.jpg" alt="Recuerdo 11">
-  <img src="foto12.jpg" alt="Recuerdo 12">
-  <img src="foto13.jpg" alt="Recuerdo 13">
-  <img src="foto14.jpg" alt="Recuerdo 14">
-  <img src="foto15.jpg" alt="Recuerdo 15">
-  <img src="foto16.jpg" alt="Recuerdo 16">
-  <img src="foto17.jpg" alt="Recuerdo 17">
-  <img src="foto18.jpg" alt="Recuerdo 18">
-  <img src="foto19.jpg" alt="Recuerdo 19">
-  <img src="foto20.jpg" alt="Recuerdo 20">
-  <img src="foto21.jpg" alt="Recuerdo 21">
-  <img src="foto22.jpg" alt="Recuerdo 22">
-  <img src="foto23.jpg" alt="Recuerdo 23">
-  <img src="foto24.jpg" alt="Recuerdo 24">
-  <img src="foto25.jpg" alt="Recuerdo 25">
-  <img src="foto26.jpg" alt="Recuerdo 26">
-  <img src="foto27.jpg" alt="Recuerdo 27">
-  <img src="foto28.jpg" alt="Recuerdo 28">
-  <img src="foto29.jpg" alt="Recuerdo 29">
-  <img src="foto30.jpg" alt="Recuerdo 30">
-  <img src="foto31.jpg" alt="Recuerdo 31">
+ <div class="libro">
+  <button id="ant" aria-label="Foto anterior">‹</button>
+  <div class="tapa">
+    <div class="hoja"><img id="pagina" src="foto1.jpg" alt="Recuerdo"></div>
+  </div>
+  <button id="sig" aria-label="Foto siguiente">›</button>
+</div>
+<p id="contador"></p>
 </div>
 
 <h2>Mensaje de la familia</h2>
@@ -157,6 +160,44 @@ se ponía a contar sus aventuras manejando su carro. Le brillaban
     i++;
     if (i >= texto.length) clearInterval(escribir);
   }, 180);
+</script>
+<script>
+  const fotos = Array.from({ length: 21 }, (_, i) => `foto${i + 1}.jpg`);
+  let n = 0;
+  const pagina = document.getElementById('pagina');
+  const hoja = document.querySelector('.hoja');
+  const contador = document.getElementById('contador');
+
+  function mostrar() {
+    hoja.classList.remove('pasar');
+    void hoja.offsetWidth;
+    hoja.classList.add('pasar');
+    pagina.src = fotos[n];
+    contador.textContent = (n + 1) + ' de ' + fotos.length;
+  }
+  function siguiente() { n = (n + 1) % fotos.length; mostrar(); }
+  function anterior() { n = (n - 1 + fotos.length) % fotos.length; mostrar(); }
+
+  document.getElementById('sig').onclick = siguiente;
+  document.getElementById('ant').onclick = anterior;
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') siguiente();
+    if (e.key === 'ArrowLeft') anterior();
+  });
+
+  let inicioX = 0;
+  hoja.addEventListener('touchstart', e => { inicioX = e.touches[0].clientX; });
+  hoja.addEventListener('touchend', e => {
+    const dif = e.changedTouches[0].clientX - inicioX;
+    if (dif < -40) siguiente();
+    if (dif > 40) anterior();
+  });
+
+  pagina.onclick = () => {
+    document.getElementById('grande').src = pagina.src;
+    document.getElementById('visor').showModal();
+  };
+  mostrar();
 </script>
 </body>
 </html>
