@@ -33,19 +33,32 @@
 .flores { position: relative; margin-top: -45px; font-size: 48px; color: white; text-shadow: 0 2px 6px #555; }
 .portada h1 { font-family: 'Great Vibes', cursive; font-size: 52px; color: #222; margin: 10px 0; }
 .datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; line-height: 1.8; }
-.galeria { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1000px; margin: 0 auto; }
-.galeria img { width: 280px; max-width: 90%; height: 360px; object-fit: contain; cursor: pointer; }
+.galeria { display: flex; flex-wrap: nowrap; justify-content: flex-start; align-items: center;
+  max-width: 100%; margin: 0; padding: 10px 16px 20px; overflow-x: auto;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.galeria img { flex: 0 0 auto; scroll-snap-align: center; }
+.galeria img { box-sizing: content-box; width: auto; height: auto;
+  max-width: min(300px, 75vw); max-height: 420px; object-fit: fill; }
 #visor { border: none; background: transparent; padding: 0; }
 #visor::backdrop { background: rgba(0,0,0,0.85); }
 #visor img { width: auto; max-width: 85vw; max-height: 80vh; }
-
+.petalo { position: fixed; top: -30px; color: white; text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+  pointer-events: none; z-index: 5; animation: caer linear infinite; }
+@keyframes caer {
+  to { transform: translateY(110vh) translateX(60px) rotate(360deg); opacity: 0.2; }
+}
+.galeria img { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s; }
+.galeria img.visible { opacity: 1; transform: none; }
+.vela { font-size: 40px; animation: parpadeo 2.5s ease-in-out infinite; }
+@keyframes parpadeo { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.08); } }
 </style>
 </head>
 <body>
   <div class="portada">
   <img src="foto.jpg" alt="Foto de Hipólito Brañez">
   <div class="flores">✿ ❀ ✿ ❀ ✿</div>
-  <h1>Hipólito Brañez</h1>
+  <h1>Hipólito Brañez Vilchez</h1>
+  <div class="vela">🕯️</div>
   <p>A un año de tu partida, te recordamos con amor y gratitud.</p>
   <div class="datos">
     <div><strong>Partida</strong><br>24/12/2025</div>
@@ -91,6 +104,13 @@ se ponía a contar sus aventuras manejando su carro. Le brillaban
   <img src="foto22.jpg" alt="Recuerdo 22">
   <img src="foto23.jpg" alt="Recuerdo 23">
   <img src="foto24.jpg" alt="Recuerdo 24">
+  <img src="foto25.jpg" alt="Recuerdo 25">
+  <img src="foto26.jpg" alt="Recuerdo 26">
+  <img src="foto27.jpg" alt="Recuerdo 27">
+  <img src="foto28.jpg" alt="Recuerdo 28">
+  <img src="foto29.jpg" alt="Recuerdo 29">
+  <img src="foto30.jpg" alt="Recuerdo 30">
+  <img src="foto31.jpg" alt="Recuerdo 31">
 </div>
 
 <h2>Mensaje de la familia</h2>
@@ -107,6 +127,36 @@ se ponía a contar sus aventuras manejando su carro. Le brillaban
       document.getElementById('visor').showModal();
     };
   });
+</script>
+<script>
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('span');
+    p.className = 'petalo';
+    p.textContent = '❀';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (14 + Math.random() * 14) + 'px';
+    p.style.animationDuration = (12 + Math.random() * 10) + 's';
+    p.style.animationDelay = (-Math.random() * 20) + 's';
+    document.body.appendChild(p);
+  }
+</script>
+<script>
+  const obs = new IntersectionObserver(items => {
+    items.forEach(i => { if (i.isIntersecting) { i.target.classList.add('visible'); obs.unobserve(i.target); } });
+  });
+  document.querySelectorAll('.galeria img').forEach(f => obs.observe(f));
+</script>
+<script>
+  const nombre = document.querySelector('.portada h1');
+  const texto = nombre.textContent;
+  nombre.style.minHeight = nombre.offsetHeight + 'px';
+  nombre.textContent = '';
+  let i = 0;
+  const escribir = setInterval(() => {
+    nombre.textContent += texto[i];
+    i++;
+    if (i >= texto.length) clearInterval(escribir);
+  }, 180);
 </script>
 </body>
 </html>
